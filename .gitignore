@@ -6,6 +6,13 @@
 # dotenv files
 .env
 
+# Cake build artifacts
+artifacts/
+
+# Node.js / Vite
+node_modules/
+dist/
+
 # User-specific files
 *.rsuser
 *.suo
