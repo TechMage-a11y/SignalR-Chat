@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Chat.Server/Chat.Server.csproj" />
+  </Folder>
   <Folder Name="/Элементы решения/">
     <File Path="build.cake" />
     <File Path="Directory.Packages.props" />
