@@ -26,8 +26,18 @@ Task("Build")
 Task("Web-Clients")
     .Does(() =>
     {
-        Information("Сборка web-клиента через npm/vite выполняется отдельной командой npm run build в src/Chat.Client.Web");
-        var exit = StartProcess("npm", "run build --prefix src/Chat.Client.Web");
+        Information("Сборка web-клиента через npm/vite в src/Chat.Client.Web");
+        var exit = IsRunningOnWindows()
+            ? StartProcess("cmd.exe", new ProcessSettings
+            {
+                Arguments = "/c npm run build",
+                WorkingDirectory = "src/Chat.Client.Web"
+            })
+            : StartProcess("npm", new ProcessSettings
+            {
+                Arguments = "run build",
+                WorkingDirectory = "src/Chat.Client.Web"
+            });
         if (exit != 0) throw new Exception($"npm завершился с кодом {exit}");
     });
 
