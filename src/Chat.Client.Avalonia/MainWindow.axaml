@@ -1,0 +1,16 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Chat.Client.Avalonia.MainWindow"
+        Title="Chat.Client.Avalonia">
+	<DockPanel Margin="10">
+		<TextBlock x:Name="StatusText" DockPanel.Dock="Top" Text="Статус: Отключено" Margin="0,0,0,8" />
+		<StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8">
+			<TextBox x:Name="MessageBox" Watermark="Сообщение" Width="380" />
+			<Button x:Name="SendBtn" Content="Отправить" Click="SendBtn_Click" />
+		</StackPanel>
+		<ListBox x:Name="MessagesList" />
+	</DockPanel>
+</Window>
